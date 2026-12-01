@@ -4,38 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>24 Días Para Enamorarte</title>
-    <!-- Tipografías elegantes -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Fondo de mármol -->
     <div class="bg-marble"></div>
+    <div class="petals" id="petals"></div>
 
-    <!-- Hero Section -->
     <header class="hero">
+        <div class="hero__seal">♥</div>
         <h1>24 Días Para Enamorarte</h1>
-        <p>Un regalo hecho a mano, día a día.</p>
-        <div class="scroll-hint">Desliza para descubrir ↓</div>
+        <p class="hero__sub">Un pequeño regalo hecho a mano, día a día.</p>
+        <p class="hero__date">Diciembre 2026</p>
+        <a href="#calendario" class="cta">Abrir el calendario</a>
     </header>
 
-    <!-- Calendario Bento / 3D -->
-    <main class="calendar-container">
-        <div class="bento-grid" id="calendar-grid">
-            <!-- Las tarjetas se generan con JavaScript -->
-        </div>
+    <main class="calendar" id="calendario">
+        <div class="calendar__status" id="status"></div>
+        <div class="grid" id="calendar-grid"></div>
     </main>
 
-    <!-- Modal de Revelado -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal-content">
-            <button class="close-btn" id="close-modal">&times;</button>
-            <span class="modal-day" id="modal-day-number">Día 1</span>
-            <h2 id="modal-title">Título</h2>
-            <p id="modal-text">Mensaje de amor...</p>
-            <div class="modal-decoration">💌</div>
+    <footer class="footer">
+        <p>Hecho con amor por <span id="firma"></span></p>
+        <p class="footer__note">Puedes volver a abrir cualquier día cuando quieras.</p>
+    </footer>
+
+    <div class="modal" id="modal" hidden>
+        <div class="letter">
+            <button class="letter__close" id="close-modal" aria-label="Cerrar">&times;</button>
+            <div class="letter__seal">♥</div>
+            <span class="letter__day" id="modal-day"></span>
+            <h2 id="modal-title"></h2>
+            <div class="letter__media" id="modal-media"></div>
+            <p id="modal-text"></p>
         </div>
     </div>
+
+    <div class="toast" id="toast"></div>
 
     <script src="script.js"></script>
 </body>
