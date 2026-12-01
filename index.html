@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Días Para Enamorarte</title>
+    <!-- Tipografías elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondo de mármol -->
+    <div class="bg-marble"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>24 Días Para Enamorarte</h1>
+        <p>Un regalo hecho a mano, día a día.</p>
+        <div class="scroll-hint">Desliza para descubrir ↓</div>
+    </header>
+
+    <!-- Calendario Bento / 3D -->
+    <main class="calendar-container">
+        <div class="bento-grid" id="calendar-grid">
+            <!-- Las tarjetas se generan con JavaScript -->
+        </div>
+    </main>
+
+    <!-- Modal de Revelado -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-modal">&times;</button>
+            <span class="modal-day" id="modal-day-number">Día 1</span>
+            <h2 id="modal-title">Título</h2>
+            <p id="modal-text">Mensaje de amor...</p>
+            <div class="modal-decoration">💌</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
