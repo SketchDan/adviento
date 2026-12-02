@@ -215,3 +215,46 @@ body { background: transparent; color: var(--perla); font-family: var(--cuerpo);
 @keyframes trail { to { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(.3) rotate(90deg); } }
 .modal.final .rays { background: repeating-conic-gradient(rgba(255,226,170,.26) 0 4deg, transparent 4deg 12deg); }
 .modal.final h2 { color: var(--dorado-claro); }
+
+/* ===== Pausa de animaciones fuera de pantalla ===== */
+.card.off .motif, .card.off .motif .tw, .card.off .foil, .card.off .sp, .card.off .shadow { animation-play-state: paused; }
+
+/* ===== MODO LIGERO (celulares): menos capas, sin desenfoques ni mezclas costosas, tiempos más cortos ===== */
+html.lite .ambient { transform: none; transition: none; }
+html.lite .fl { filter: none; }
+html.lite .hero::before { animation: none; }
+html.lite .hero__heart { filter: none; animation-delay: 1.8s; }
+html.lite .hero__heart path { animation: draw 1.3s cubic-bezier(.6,0,.3,1) forwards, fillin .8s 1s forwards; }
+html.lite .ch { animation: chin2 .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.2s + var(--i) * .03s); }
+@keyframes chin2 { from { opacity: 0; transform: translateY(.4em); } }
+html.lite .hero__sub, html.lite .hero__date, html.lite .cta { animation-duration: .7s; }
+html.lite .hero__sub { animation-delay: .8s; } html.lite .hero__date { animation-delay: 1s; } html.lite .cta { animation-delay: 1.2s; }
+html.lite .card { animation-duration: .6s; }
+html.lite .flip { transition-duration: .8s; }
+html.lite .slab:nth-child(1), html.lite .slab:nth-child(2) { display: none; }
+html.lite .shadow { filter: none; inset: 8% -4% -6%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); }
+html.lite .card.today .shadow { background: radial-gradient(ellipse at center, rgba(230,207,160,.85), transparent 70%); animation: none; }
+html.lite .card.is-tilting .shadow { background: radial-gradient(ellipse at center, rgba(201,164,106,.75), transparent 70%); }
+html.lite .motif { filter: none; animation: none; }
+html.lite .motif .tw, html.lite .sp { animation: none; }
+html.lite .glare { mix-blend-mode: normal; background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,244,214,.38), transparent 55%); }
+html.lite .foil { mix-blend-mode: normal; background-image: linear-gradient(115deg, transparent 38%, rgba(255,236,190,.3) 50%, transparent 62%); }
+html.lite .card:not(.today):not(.is-tilting) .foil { animation: none; opacity: 0; }
+/* Apertura del sobre más rápida: el mensaje empieza a escribirse a ~1.5 s */
+html.lite .modal, html.lite .modal.open { --t0: 1.4s; transform: none; }
+html.lite .stage { animation: stageout .4s 1.2s ease-in forwards; }
+html.lite .env { animation: envin .55s cubic-bezier(.2,.9,.2,1) both; }
+html.lite .env__seal { animation: seal .3s .3s ease-in forwards; }
+html.lite .env__flap { animation: flap .45s .4s cubic-bezier(.5,0,.2,1) forwards; }
+html.lite .env__glow { mix-blend-mode: normal; background: radial-gradient(circle, rgba(255,232,170,.7), transparent 62%); animation: glow .8s .75s ease-out forwards; }
+html.lite .env__paper { animation: paperup .5s .75s cubic-bezier(.2,.9,.3,1) forwards; }
+html.lite .rays { animation: fadein 1s var(--t0) both; }
+html.lite .bignum { animation-duration: 1s; }
+html.lite .scene__day { animation-duration: .6s; animation-delay: calc(var(--t0) + .05s); }
+html.lite .scene h2 { animation: titlein2 .7s calc(var(--t0) + .1s) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes titlein2 { from { opacity: 0; transform: translateY(10px); } }
+html.lite .divider path { animation-duration: .7s; animation-delay: calc(var(--t0) + .3s); }
+html.lite .divider .hrt { animation-duration: .5s; animation-delay: calc(var(--t0) + .6s); }
+html.lite .w { animation: win2 .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--t0) + .5s + var(--i) * var(--wd, .04s)); }
+@keyframes win2 { from { opacity: 0; transform: translateY(10px); } }
+html.lite .sign { animation-duration: .7s; animation-delay: calc(var(--t0) + var(--ws, 2s) + .6s); }
