@@ -37,10 +37,15 @@ const $ = (id) => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const grid = $("calendar-grid"), modal = $("modal"), toast = $("toast");
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const modoPrueba = new URLSearchParams(location.search).has("test"); // añade ?test al link para ver todo desbloqueado
+const modoPrueba = new URLSearchParams(location.search).has("test"); // ?test = ver todo desbloqueado, sin guardar nada
+/* Modo ligero: celulares y equipos modestos usan menos capas y tiempos más cortos para que todo vaya fluido */
+const lite = matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+document.documentElement.classList.toggle("lite", lite);
+if (new URLSearchParams(location.search).has("reset")) { try { for (let d = 1; d <= 24; d++) localStorage.removeItem("adviento_" + d); } catch {} } // ?reset = borra lo abierto en ESTE dispositivo
 
-const guardado = (d) => { try { return localStorage.getItem("adviento_" + d) === "1"; } catch { return false; } };
-const guardar = (d) => { try { localStorage.setItem("adviento_" + d, "1"); } catch {} };
+// En modo prueba (?test) no se guarda nada, así tus pruebas nunca gastan nada
+const guardado = (d) => { if (modoPrueba) return false; try { return localStorage.getItem("adviento_" + d) === "1"; } catch { return false; } };
+const guardar = (d) => { if (modoPrueba) return; try { localStorage.setItem("adviento_" + d, "1"); } catch {} };
 const desbloqueado = (n) => modoPrueba || new Date() >= new Date(CONFIG.anio, 11, n);
 const diasAbiertos = CONTENIDO_DIAS.filter((c) => desbloqueado(c.dia)).length;
 
@@ -142,7 +147,7 @@ let ultimoFoco = null, pendiente = null;
 function abrir(c, tarjeta) {
   ultimoFoco = tarjeta;
   const primera = !guardado(c.dia);
-  modal.classList.toggle("quick", !primera || reducido);
+  modal.classList.toggle("quick", reducido); // el sobre se muestra SIEMPRE, también al volver a abrir un día
   modal.classList.toggle("final", c.dia === 24); // el día 24 tiene luz dorada y más corazones
   $("modal-day").textContent = `Día ${c.dia} de diciembre`;
   $("modal-title").textContent = c.titulo;
@@ -154,10 +159,11 @@ function abrir(c, tarjeta) {
     if (i < palabras.length - 1) p.appendChild(document.createTextNode(" "));
   });
   $("modal-sign").textContent = `Con amor, ${CONFIG.firma}`;
-  modal.style.setProperty("--ws", (palabras.length * 0.07).toFixed(2) + "s");
+  const paso = lite ? 0.04 : 0.07;
+  modal.style.setProperty("--wd", paso + "s"); modal.style.setProperty("--ws", (palabras.length * paso).toFixed(2) + "s");
   const cont = $("rise"); cont.textContent = "";
   if (!reducido) {
-    for (let i = 0, n = c.dia === 24 ? 56 : 22; i < n; i++) {
+    for (let i = 0, n = c.dia === 24 ? (lite ? 30 : 56) : (lite ? 12 : 22); i < n; i++) {
       const h = document.createElement("span"); h.className = "rise"; h.textContent = i % 4 ? "♥" : "✦";
       h.style.setProperty("--l", rnd(0, 100) + "%"); h.style.setProperty("--z", rnd(12, 34) + "px");
       h.style.setProperty("--c", i % 3 ? "#E6CFA0" : "#FBF6F1"); h.style.setProperty("--t", rnd(7, 13) + "s");
@@ -198,10 +204,11 @@ if (!reducido) {
     e.style.setProperty("--dx", rnd(-90, 90) + "px"); e.style.setProperty("--rot", rnd(240, 720) + "deg"); if (b !== undefined) e.style.setProperty("--b", b + "px");
     amb.appendChild(e);
   };
-  for (let i = 0; i < 12; i++) add("petal", "", { left: rnd(0, 100) + "%", animationDuration: rnd(14, 28) + "s", animationDelay: -rnd(0, 24) + "s", scale: rnd(0.7, 1.5) });
-  for (let i = 0; i < 9; i++) { const z = rnd(14, 46); add("fl", "♥", { left: rnd(0, 100) + "%", fontSize: z + "px", animationDuration: rnd(20, 38) + "s", animationDelay: -rnd(0, 30) + "s" }, z > 32 ? 3 : 0); }
-  for (let i = 0; i < 26; i++) add("dust", "", { left: rnd(0, 100) + "%", top: rnd(0, 100) + "%", animationDelay: -rnd(0, 4) + "s", animationDuration: rnd(2.5, 5) + "s" });
-  addEventListener("pointermove", (e) => { // la luz y el parallax siguen al cursor
+  for (let i = 0; i < (lite ? 5 : 12); i++) add("petal", "", { left: rnd(0, 100) + "%", animationDuration: rnd(14, 28) + "s", animationDelay: -rnd(0, 24) + "s", scale: rnd(0.7, 1.5) });
+  for (let i = 0; i < (lite ? 3 : 9); i++) { const z = rnd(14, 46); add("fl", "♥", { left: rnd(0, 100) + "%", fontSize: z + "px", animationDuration: rnd(20, 38) + "s", animationDelay: -rnd(0, 30) + "s" }, z > 32 ? 3 : 0); }
+  for (let i = 0; i < (lite ? 8 : 26); i++) add("dust", "", { left: rnd(0, 100) + "%", top: rnd(0, 100) + "%", animationDelay: -rnd(0, 4) + "s", animationDuration: rnd(2.5, 5) + "s" });
+  addEventListener("pointermove", (e) => { // la luz y el parallax siguen al cursor (no al dedo)
+    if (e.pointerType !== "mouse") return;
     const r = document.documentElement.style;
     r.setProperty("--px", (e.clientX / innerWidth - 0.5).toFixed(2)); r.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(2));
   }, { passive: true });
@@ -210,11 +217,12 @@ if (!reducido) {
 /* Luz en el celular: inclinar el teléfono mueve el brillo y la perspectiva de las tarjetas
    (en iPhone se pide permiso al tocar "Abrir el calendario") */
 if (!reducido && "DeviceOrientationEvent" in window) {
+  let busy = false;
   const gyro = () => addEventListener("deviceorientation", (e) => {
-    if (e.gamma == null) return;
+    if (e.gamma == null || busy) return;
+    busy = true; setTimeout(() => { busy = false; }, 50); // máx. ~20 actualizaciones por segundo: cuida batería y fluidez
     const gx = Math.max(-1, Math.min(1, e.gamma / 30)), gy = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 30)), s = document.documentElement.style;
-    s.setProperty("--grx", (-gy * 8).toFixed(1) + "deg"); s.setProperty("--gry", (gx * 8).toFixed(1) + "deg");
-    s.setProperty("--px", (gx / 2).toFixed(2)); s.setProperty("--py", (gy / 2).toFixed(2));
+    s.setProperty("--grx", (-gy * 6).toFixed(1) + "deg"); s.setProperty("--gry", (gx * 6).toFixed(1) + "deg");
   }, { passive: true });
   if (typeof DeviceOrientationEvent.requestPermission === "function") {
     document.querySelector(".cta").addEventListener("click", () => DeviceOrientationEvent.requestPermission().then((r) => r === "granted" && gyro()).catch(() => {}), { once: true });
@@ -233,3 +241,7 @@ if (!reducido) {
     document.body.appendChild(t); setTimeout(() => t.remove(), 900);
   }, { passive: true });
 }
+
+/* Las tarjetas que no se ven en pantalla pausan sus animaciones (ahorra batería y evita tirones) */
+const vis = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "100px" });
+document.querySelectorAll(".card").forEach((c) => vis.observe(c));
