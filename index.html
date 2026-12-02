@@ -13,10 +13,12 @@
 </head>
 <body>
     <div class="bg-marble"></div>
-    <div class="petals" id="petals"></div>
+    <div class="ambient" id="ambient"></div>
 
     <header class="hero">
-        <div class="hero__seal">♥</div>
+        <svg class="hero__heart" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 88C10 58 6 30 27 18 40 11 50 20 50 30 50 20 60 11 73 18 94 30 90 58 50 88Z"/>
+        </svg>
         <h1>24 Días Para Enamorarte</h1>
         <p class="hero__sub">Un pequeño regalo hecho a mano, día a día.</p>
         <p class="hero__date">Diciembre 2026</p>
@@ -34,12 +36,16 @@
     </footer>
 
     <div class="modal" id="modal" hidden>
-        <div class="letter">
-            <button class="letter__close" id="close-modal" aria-label="Cerrar">&times;</button>
-            <div class="letter__seal">♥</div>
-            <span class="letter__day" id="modal-day"></span>
+        <span class="bignum" id="modal-bignum"></span>
+        <div class="modal__hearts" id="rise"></div>
+        <button class="modal__close" id="close-modal" aria-label="Cerrar">&times;</button>
+        <div class="scene">
+            <span class="scene__day" id="modal-day"></span>
             <h2 id="modal-title"></h2>
-            <div class="letter__media" id="modal-media"></div>
+            <svg class="divider" viewBox="0 0 160 20" aria-hidden="true">
+                <path d="M10 10 H60 M100 10 H150"/>
+                <path class="hrt" d="M80 17C72 8 70 3 75 1 78 -0.5 80 2 80 4 80 2 82 -0.5 85 1 90 3 88 8 80 17Z"/>
+            </svg>
             <p id="modal-text"></p>
         </div>
     </div>
