@@ -1,10 +1,10 @@
-/* ===== 1) CONFIGURACIÓN: cambia aquí tu nombre y el año ===== */
+
 const CONFIG = {
-  anio: 2026,         // El día N se abre el N de diciembre de este año
-  firma: "SketchDan", // Aparece en el footer y al final de cada mensaje
+  anio: 2026,         
+  firma: "la mujer que te ama", 
 };
 
-/* ===== 2) TUS MENSAJES: edita solo titulo y texto ===== */
+
 const CONTENIDO_DIAS = [
   { dia: 1, titulo: "El primer día", texto: "Siete diciembres después, todavía me tiemblan las manos cuando te veo llegar. Este calendario es mi forma de decirte que, de todos los lugares del mundo, el mío siempre será a tu lado." },
   { dia: 2, titulo: "Tu sonrisa", texto: "Ninguna luz de Navidad brilla como tus ojos cuando te ríes. Tu sonrisa es mi adorno favorito, hoy y en todas las Navidades que nos faltan." },
@@ -32,13 +32,12 @@ const CONTENIDO_DIAS = [
   { dia: 24, titulo: "Feliz Nochebuena", texto: "Mi mayor regalo eres tú. Gracias por estos siete años de risas, de amor y de elegirnos a pesar de todo. Feliz Nochebuena, mi amor." },
 ];
 
-/* ===== 3) LÓGICA Y ANIMACIONES: no necesitas tocar nada de aquí hacia abajo ===== */
+/* ===== 3) LÓGICA Y ANIMACIONES ===== */
 const $ = (id) => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const grid = $("calendar-grid"), modal = $("modal"), toast = $("toast");
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const modoPrueba = new URLSearchParams(location.search).has("test"); // añade ?test al link para ver todo desbloqueado
-$("firma").textContent = CONFIG.firma;
+const modoPrueba = new URLSearchParams(location.search).has("test");
 
 const guardado = (d) => { try { return localStorage.getItem("adviento_" + d) === "1"; } catch { return false; } };
 const guardar = (d) => { try { localStorage.setItem("adviento_" + d, "1"); } catch {} };
@@ -54,7 +53,6 @@ const diasAbiertos = CONTENIDO_DIAS.filter((c) => desbloqueado(c.dia)).length;
   else el.textContent = `Hoy puedes abrir hasta el día ${diasAbiertos}`;
 })();
 
-/* Título del hero: aparece letra por letra */
 (function titulo() {
   const h1 = document.querySelector(".hero h1"), txt = h1.textContent.trim();
   h1.setAttribute("aria-label", txt); h1.textContent = "";
@@ -67,7 +65,6 @@ const diasAbiertos = CONTENIDO_DIAS.filter((c) => desbloqueado(c.dia)).length;
   });
 })();
 
-/* Cinco estilos de tarjeta: cada uno con su propio motivo y paleta */
 const MOTIVOS = [
   `<rect x="10" y="28" width="80" height="50" rx="4"/><path d="M10 32l40 28 40-28"/><circle cx="50" cy="60" r="9" fill="#7A2E3F" stroke="none"/>`,
   [0, 60, 120, 180, 240, 300].map((a) => `<ellipse cx="50" cy="30" rx="11" ry="21" transform="rotate(${a} 50 50)" fill="currentColor" fill-opacity=".25"/>`).join("") + `<circle cx="50" cy="50" r="6" fill="currentColor" stroke="none"/>`,
@@ -105,7 +102,7 @@ CONTENIDO_DIAS.forEach((c, i) => {
     abrir(c, b);
   });
 
-  if (libre && !reducido) { // inclinación 3D, brillo y sombra que reaccionan a la luz
+  if (libre && !reducido) {
     const mover = (e) => {
       const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, s = b.style;
       s.setProperty("--rx", ((0.5 - y) * 22).toFixed(1) + "deg"); s.setProperty("--ry", ((x - 0.5) * 22).toFixed(1) + "deg");
@@ -122,14 +119,12 @@ CONTENIDO_DIAS.forEach((c, i) => {
   grid.appendChild(b);
 });
 
-/* Las tarjetas "se reparten" al aparecer en pantalla */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll(".card").forEach((c) => io.observe(c));
 
 let tToast;
 function aviso(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tToast); tToast = setTimeout(() => toast.classList.remove("show"), 2200); }
 
-/* Apertura: la primera vez se abre el sobre; las siguientes, el mensaje aparece directo */
 let ultimoFoco = null, pendiente = null;
 function abrir(c, tarjeta) {
   ultimoFoco = tarjeta;
@@ -164,7 +159,7 @@ function cerrar() {
   modal.classList.remove("open"); document.body.style.overflow = "";
   setTimeout(() => {
     modal.hidden = true; $("rise").textContent = "";
-    if (pendiente) { // la tarjeta se voltea justo al volver al calendario
+    if (pendiente) {
       const { c, tarjeta } = pendiente; pendiente = null;
       tarjeta.classList.remove("today"); tarjeta.classList.add("opened", "just");
       tarjeta.setAttribute("aria-label", `Día ${c.dia}: ${c.titulo}, ya abierta`);
@@ -177,10 +172,9 @@ $("close-modal").addEventListener("click", cerrar);
 document.addEventListener("keydown", (e) => {
   if (modal.hidden) return;
   if (e.key === "Escape") cerrar();
-  if (e.key === "Tab") { e.preventDefault(); $("close-modal").focus(); } // el foco se queda dentro del modal
+  if (e.key === "Tab") { e.preventDefault(); $("close-modal").focus(); }
 });
 
-/* Fondo vivo: pétalos, corazones con desenfoque (profundidad) y polvo dorado */
 if (!reducido) {
   const amb = $("ambient");
   const add = (cls, txt, css, b) => {
@@ -191,7 +185,7 @@ if (!reducido) {
   for (let i = 0; i < 12; i++) add("petal", "", { left: rnd(0, 100) + "%", animationDuration: rnd(14, 28) + "s", animationDelay: -rnd(0, 24) + "s", scale: rnd(0.7, 1.5) });
   for (let i = 0; i < 9; i++) { const z = rnd(14, 46); add("fl", "♥", { left: rnd(0, 100) + "%", fontSize: z + "px", animationDuration: rnd(20, 38) + "s", animationDelay: -rnd(0, 30) + "s" }, z > 32 ? 3 : 0); }
   for (let i = 0; i < 26; i++) add("dust", "", { left: rnd(0, 100) + "%", top: rnd(0, 100) + "%", animationDelay: -rnd(0, 4) + "s", animationDuration: rnd(2.5, 5) + "s" });
-  addEventListener("pointermove", (e) => { // la luz y el parallax siguen al cursor
+  addEventListener("pointermove", (e) => {
     const r = document.documentElement.style;
     r.setProperty("--px", (e.clientX / innerWidth - 0.5).toFixed(2)); r.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(2));
   }, { passive: true });
