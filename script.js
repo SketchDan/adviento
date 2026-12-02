@@ -28,8 +28,8 @@ const CONTENIDO_DIAS = [
   { dia: 20, titulo: "Chocolate caliente", texto: "Prometo prepararte el mejor chocolate caliente de este invierno. Quiero consentirte y recordarte lo mucho que te amo." },
   { dia: 21, titulo: "Mi paz", texto: "Contigo encontré la calma que no sabía que buscaba. Siete años después, sigues siendo mi persona favorita en el mundo entero." },
   { dia: 22, titulo: "Pequeñas cosas", texto: "Amo los pequeños momentos que construimos día a día. Siete años de pequeñas cosas que ya son mi vida entera." },
-  { dia: 23, titulo: "Casi Navidad", texto: "Solo un día más para verte abrir el regalo grande. Pero el mejor regalo de estos siete años eres tú." },
-  { dia: 24, titulo: "Feliz Nochebuena", texto: "Mi mayor regalo eres tú. Gracias por estos siete años de risas, de amor y de elegirnos a pesar de todo. Feliz Nochebuena, mi amor." },
+  { dia: 23, titulo: "Casi Navidad", texto: "Solo un día más para navidad y aunque no podamos estar uentas siempre seras el mejor regalo que me dio la vida con tu compñia." },
+  { dia: 24, titulo: "Feliz Nochebuena", texto: "Mi mayor regalo eres tú. Gracias por estos siete años de risas, de amor y de elegirnos a pesar de todo. Feliz Nochebuena, mi amor, te amo y siepre te amare." },
 ];
 
 /* ===== 3) LÓGICA Y ANIMACIONES: no necesitas tocar nada de aquí hacia abajo ===== */
