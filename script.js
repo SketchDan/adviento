@@ -1,10 +1,10 @@
-
+/* ===== 1) CONFIGURACIÓN: cambia aquí tu nombre y el año ===== */
 const CONFIG = {
-  anio: 2026,         
-  firma: "la mujer que te ama", 
+  anio: 2026,         // El día N se abre el N de diciembre de este año
+  firma: "la mujer que te ama", // Aparece al final de cada mensaje: "Con amor, ..."
 };
 
-
+/* ===== 2) TUS MENSAJES: edita solo titulo y texto ===== */
 const CONTENIDO_DIAS = [
   { dia: 1, titulo: "El primer día", texto: "Siete diciembres después, todavía me tiemblan las manos cuando te veo llegar. Este calendario es mi forma de decirte que, de todos los lugares del mundo, el mío siempre será a tu lado." },
   { dia: 2, titulo: "Tu sonrisa", texto: "Ninguna luz de Navidad brilla como tus ojos cuando te ríes. Tu sonrisa es mi adorno favorito, hoy y en todas las Navidades que nos faltan." },
@@ -32,12 +32,12 @@ const CONTENIDO_DIAS = [
   { dia: 24, titulo: "Feliz Nochebuena", texto: "Mi mayor regalo eres tú. Gracias por estos siete años de risas, de amor y de elegirnos a pesar de todo. Feliz Nochebuena, mi amor." },
 ];
 
-/* ===== 3) LÓGICA Y ANIMACIONES ===== */
+/* ===== 3) LÓGICA Y ANIMACIONES: no necesitas tocar nada de aquí hacia abajo ===== */
 const $ = (id) => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const grid = $("calendar-grid"), modal = $("modal"), toast = $("toast");
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const modoPrueba = new URLSearchParams(location.search).has("test");
+const modoPrueba = new URLSearchParams(location.search).has("test"); // añade ?test al link para ver todo desbloqueado
 
 const guardado = (d) => { try { return localStorage.getItem("adviento_" + d) === "1"; } catch { return false; } };
 const guardar = (d) => { try { localStorage.setItem("adviento_" + d, "1"); } catch {} };
@@ -53,6 +53,7 @@ const diasAbiertos = CONTENIDO_DIAS.filter((c) => desbloqueado(c.dia)).length;
   else el.textContent = `Hoy puedes abrir hasta el día ${diasAbiertos}`;
 })();
 
+/* Título del hero: aparece letra por letra */
 (function titulo() {
   const h1 = document.querySelector(".hero h1"), txt = h1.textContent.trim();
   h1.setAttribute("aria-label", txt); h1.textContent = "";
@@ -65,6 +66,7 @@ const diasAbiertos = CONTENIDO_DIAS.filter((c) => desbloqueado(c.dia)).length;
   });
 })();
 
+/* Cinco estilos de tarjeta: cada uno con su propio motivo y paleta */
 const MOTIVOS = [
   `<rect x="10" y="28" width="80" height="50" rx="4"/><path d="M10 32l40 28 40-28"/><circle cx="50" cy="60" r="9" fill="#7A2E3F" stroke="none"/>`,
   [0, 60, 120, 180, 240, 300].map((a) => `<ellipse cx="50" cy="30" rx="11" ry="21" transform="rotate(${a} 50 50)" fill="currentColor" fill-opacity=".25"/>`).join("") + `<circle cx="50" cy="50" r="6" fill="currentColor" stroke="none"/>`,
@@ -72,6 +74,8 @@ const MOTIVOS = [
   `<path d="M50 54C28 22 8 44 28 58 40 66 50 54 50 54ZM50 54C72 22 92 44 72 58 60 66 50 54 50 54Z" fill="currentColor" fill-opacity=".22"/><path d="M50 54L36 92M50 54L64 92"/><circle cx="50" cy="54" r="5" fill="currentColor" stroke="none"/>`,
   `<path d="M50 88C10 58 6 30 27 18 40 11 50 20 50 30 50 20 60 11 73 18 94 30 90 58 50 88Z" fill="currentColor" fill-opacity=".18"/>`,
 ];
+
+const espera = (n) => { const d = Math.ceil((new Date(CONFIG.anio, 11, n) - new Date()) / 864e5); return d <= 1 ? "mañana" : `en ${d} días`; };
 
 CONTENIDO_DIAS.forEach((c, i) => {
   const libre = desbloqueado(c.dia), t = c.dia === 24 ? 4 : i % 5, abierta = libre && guardado(c.dia);
@@ -90,7 +94,7 @@ CONTENIDO_DIAS.forEach((c, i) => {
           <span class="num">${c.dia}</span>
           ${libre ? `<svg class="motif" viewBox="0 0 100 100" aria-hidden="true">${MOTIVOS[t]}</svg><span class="sp s1" aria-hidden="true">✦</span><span class="sp s2" aria-hidden="true">✦</span><span class="sp s3" aria-hidden="true">✦</span>`
                   : `<span class="lock" aria-hidden="true">🔒</span>`}
-          <span class="mes">${libre ? "diciembre" : "aún no es el día"}</span>
+          <span class="mes">${libre ? "diciembre" : espera(c.dia)}</span>
           <span class="foil"></span><span class="glare"></span>
         </span>
         <span class="face back"><span class="heart">♥</span><span class="t">${c.titulo}</span><span class="d">Día ${c.dia}</span></span>
@@ -102,7 +106,7 @@ CONTENIDO_DIAS.forEach((c, i) => {
     abrir(c, b);
   });
 
-  if (libre && !reducido) {
+  if (libre && !reducido) { // inclinación 3D, brillo y sombra que reaccionan a la luz
     const mover = (e) => {
       const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, s = b.style;
       s.setProperty("--rx", ((0.5 - y) * 22).toFixed(1) + "deg"); s.setProperty("--ry", ((x - 0.5) * 22).toFixed(1) + "deg");
@@ -110,7 +114,7 @@ CONTENIDO_DIAS.forEach((c, i) => {
       s.setProperty("--sx", 125 - x * 150 + "%");
       s.setProperty("--shx", ((0.5 - x) * 34).toFixed(0) + "px"); s.setProperty("--shy", (14 + (0.5 - y) * 22).toFixed(0) + "px");
     };
-    const salir = () => { const s = b.style; b.classList.remove("is-tilting"); s.setProperty("--rx", "0deg"); s.setProperty("--ry", "0deg"); s.setProperty("--shx", "0px"); s.setProperty("--shy", "14px"); };
+    const salir = () => { b.classList.remove("is-tilting"); ["--rx", "--ry", "--shx", "--shy"].forEach((k) => b.style.removeProperty(k)); };
     b.addEventListener("pointerenter", () => b.classList.add("is-tilting"));
     b.addEventListener("pointerdown", (e) => { b.classList.add("is-tilting"); mover(e); });
     b.addEventListener("pointermove", mover);
@@ -119,17 +123,27 @@ CONTENIDO_DIAS.forEach((c, i) => {
   grid.appendChild(b);
 });
 
+/* Fila de corazones: se encienden con cada cajita abierta */
+CONTENIDO_DIAS.forEach((c) => {
+  const h = document.createElement("span"); h.textContent = "♥"; h.dataset.dia = c.dia;
+  if (desbloqueado(c.dia) && guardado(c.dia)) h.className = "on";
+  $("progress").appendChild(h);
+});
+
+/* Las tarjetas "se reparten" al aparecer en pantalla */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll(".card").forEach((c) => io.observe(c));
 
 let tToast;
 function aviso(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tToast); tToast = setTimeout(() => toast.classList.remove("show"), 2200); }
 
+/* Apertura: la primera vez se abre el sobre; las siguientes, el mensaje aparece directo */
 let ultimoFoco = null, pendiente = null;
 function abrir(c, tarjeta) {
   ultimoFoco = tarjeta;
   const primera = !guardado(c.dia);
   modal.classList.toggle("quick", !primera || reducido);
+  modal.classList.toggle("final", c.dia === 24); // el día 24 tiene luz dorada y más corazones
   $("modal-day").textContent = `Día ${c.dia} de diciembre`;
   $("modal-title").textContent = c.titulo;
   $("modal-bignum").textContent = c.dia;
@@ -143,7 +157,7 @@ function abrir(c, tarjeta) {
   modal.style.setProperty("--ws", (palabras.length * 0.07).toFixed(2) + "s");
   const cont = $("rise"); cont.textContent = "";
   if (!reducido) {
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0, n = c.dia === 24 ? 56 : 22; i < n; i++) {
       const h = document.createElement("span"); h.className = "rise"; h.textContent = i % 4 ? "♥" : "✦";
       h.style.setProperty("--l", rnd(0, 100) + "%"); h.style.setProperty("--z", rnd(12, 34) + "px");
       h.style.setProperty("--c", i % 3 ? "#E6CFA0" : "#FBF6F1"); h.style.setProperty("--t", rnd(7, 13) + "s");
@@ -159,9 +173,10 @@ function cerrar() {
   modal.classList.remove("open"); document.body.style.overflow = "";
   setTimeout(() => {
     modal.hidden = true; $("rise").textContent = "";
-    if (pendiente) {
+    if (pendiente) { // la tarjeta se voltea justo al volver al calendario
       const { c, tarjeta } = pendiente; pendiente = null;
       tarjeta.classList.remove("today"); tarjeta.classList.add("opened", "just");
+      const corazon = $("progress").querySelector(`[data-dia="${c.dia}"]`); if (corazon) corazon.classList.add("on");
       tarjeta.setAttribute("aria-label", `Día ${c.dia}: ${c.titulo}, ya abierta`);
       setTimeout(() => tarjeta.classList.remove("just"), 1400);
     }
@@ -172,9 +187,10 @@ $("close-modal").addEventListener("click", cerrar);
 document.addEventListener("keydown", (e) => {
   if (modal.hidden) return;
   if (e.key === "Escape") cerrar();
-  if (e.key === "Tab") { e.preventDefault(); $("close-modal").focus(); }
+  if (e.key === "Tab") { e.preventDefault(); $("close-modal").focus(); } // el foco se queda dentro del modal
 });
 
+/* Fondo vivo: pétalos, corazones con desenfoque (profundidad) y polvo dorado */
 if (!reducido) {
   const amb = $("ambient");
   const add = (cls, txt, css, b) => {
@@ -185,8 +201,35 @@ if (!reducido) {
   for (let i = 0; i < 12; i++) add("petal", "", { left: rnd(0, 100) + "%", animationDuration: rnd(14, 28) + "s", animationDelay: -rnd(0, 24) + "s", scale: rnd(0.7, 1.5) });
   for (let i = 0; i < 9; i++) { const z = rnd(14, 46); add("fl", "♥", { left: rnd(0, 100) + "%", fontSize: z + "px", animationDuration: rnd(20, 38) + "s", animationDelay: -rnd(0, 30) + "s" }, z > 32 ? 3 : 0); }
   for (let i = 0; i < 26; i++) add("dust", "", { left: rnd(0, 100) + "%", top: rnd(0, 100) + "%", animationDelay: -rnd(0, 4) + "s", animationDuration: rnd(2.5, 5) + "s" });
-  addEventListener("pointermove", (e) => {
+  addEventListener("pointermove", (e) => { // la luz y el parallax siguen al cursor
     const r = document.documentElement.style;
     r.setProperty("--px", (e.clientX / innerWidth - 0.5).toFixed(2)); r.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(2));
+  }, { passive: true });
+}
+
+/* Luz en el celular: inclinar el teléfono mueve el brillo y la perspectiva de las tarjetas
+   (en iPhone se pide permiso al tocar "Abrir el calendario") */
+if (!reducido && "DeviceOrientationEvent" in window) {
+  const gyro = () => addEventListener("deviceorientation", (e) => {
+    if (e.gamma == null) return;
+    const gx = Math.max(-1, Math.min(1, e.gamma / 30)), gy = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 30)), s = document.documentElement.style;
+    s.setProperty("--grx", (-gy * 8).toFixed(1) + "deg"); s.setProperty("--gry", (gx * 8).toFixed(1) + "deg");
+    s.setProperty("--px", (gx / 2).toFixed(2)); s.setProperty("--py", (gy / 2).toFixed(2));
+  }, { passive: true });
+  if (typeof DeviceOrientationEvent.requestPermission === "function") {
+    document.querySelector(".cta").addEventListener("click", () => DeviceOrientationEvent.requestPermission().then((r) => r === "granted" && gyro()).catch(() => {}), { once: true });
+  } else if (matchMedia("(pointer: coarse)").matches) gyro();
+}
+
+/* Estela de destellos que sigue al cursor (solo con mouse) */
+if (!reducido) {
+  let ult = 0;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || e.timeStamp - ult < 45) return;
+    ult = e.timeStamp;
+    const t = document.createElement("span"); t.className = "trail"; t.textContent = Math.random() < 0.5 ? "✦" : "♥";
+    t.style.left = e.clientX + "px"; t.style.top = e.clientY + "px"; t.style.fontSize = rnd(8, 16) + "px";
+    t.style.setProperty("--tx", rnd(-20, 20) + "px"); t.style.setProperty("--ty", rnd(10, 40) + "px");
+    document.body.appendChild(t); setTimeout(() => t.remove(), 900);
   }, { passive: true });
 }
