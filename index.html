@@ -8,11 +8,11 @@
     <meta property="og:description" content="Un regalo hecho a mano, día a día.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="bg-marble"></div>
+    <div class="bg"></div>
     <div class="ambient" id="ambient"></div>
 
     <header class="hero">
@@ -31,14 +31,28 @@
     </main>
 
     <footer class="footer">
-        <p>Hecho con amor por <span id="firma"></span></p>
-        <p class="footer__note">Puedes volver a abrir cualquier día cuando quieras.</p>
+        <p class="footer__title">Con todo el amor del mundo,</p>
+        <p class="footer__note">De parte de la mujer que te ama, para ti.</p>
     </footer>
 
     <div class="modal" id="modal" hidden>
+        <div class="rays"></div>
         <span class="bignum" id="modal-bignum"></span>
         <div class="modal__hearts" id="rise"></div>
+        
+        <div class="stage">
+            <div class="env">
+                <span class="env__body"></span>
+                <span class="env__glow"></span>
+                <span class="env__paper"><i>♥</i></span>
+                <span class="env__front"></span>
+                <span class="env__flap"></span>
+                <span class="env__seal">♥</span>
+            </div>
+        </div>
+
         <button class="modal__close" id="close-modal" aria-label="Cerrar">&times;</button>
+        
         <div class="scene">
             <span class="scene__day" id="modal-day"></span>
             <h2 id="modal-title"></h2>
@@ -47,6 +61,7 @@
                 <path class="hrt" d="M80 17C72 8 70 3 75 1 78 -0.5 80 2 80 4 80 2 82 -0.5 85 1 90 3 88 8 80 17Z"/>
             </svg>
             <p id="modal-text"></p>
+            <span class="sign" id="modal-sign"></span>
         </div>
     </div>
 
